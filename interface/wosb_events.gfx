@@ -1,0 +1,28 @@
+spriteTypes = {
+
+	spriteType = {
+		name = "GFX_news_event_wosb_split"
+		texturefile = "gfx/event_pictures/news_event_wosb_split.tga"
+	}
+
+	spriteType = {
+		name = "GFX_news_event_wosb_pure"
+		texturefile = "gfx/event_pictures/news_event_wosb_pure.tga"
+	}
+
+	spriteType = {
+		name = "GFX_news_event_wosb_dirty_cpp"
+		texturefile = "gfx/event_pictures/news_event_wosb_dirty_cpp.tga"
+	}
+
+	spriteType = {
+		name = "GFX_news_event_wosb_civil_war"
+		texturefile = "gfx/event_pictures/news_event_wosb_civil_war.tga"
+	}
+
+	spriteType = {
+		name = "GFX_news_event_wosb_living_god"
+		texturefile = "gfx/event_pictures/news_event_wosb_living_god.tga"
+	}
+
+}

@@ -1,0 +1,51 @@
+# =========================================================
+# Custom achievements for the WOSB Empire mod.
+# Player country: WSB (WSB / WOS focus tree).
+# unique_id = wosb_empire_achievements
+#
+# NOTE: deliberately no 'is_ironman = yes' in possible, so the
+# achievements also work in a normal (non-ironman) game.
+# =========================================================
+
+unique_id = wosb_empire_achievements
+
+# Humanist: chosen / completed the humanism (good, "clean language") path.
+wosb_ach_humanist = {
+	id = 100001
+
+	possible = {
+		tag = WSB
+	}
+
+	happened = {
+		has_completed_focus = WOS_post_humanism
+	}
+}
+
+# Inquisitor: chosen / completed the inquisition ("dirty C++") path.
+wosb_ach_inquisitor = {
+	id = 100002
+
+	possible = {
+		tag = WSB
+	}
+
+	happened = {
+		has_completed_focus = WOS_post_no_cpp
+	}
+}
+
+# The Crusade is Ours!: no other independent country is left in the world.
+wosb_ach_crusade_won = {
+	id = 100003
+
+	possible = {
+		tag = WSB
+	}
+
+	happened = {
+		NOT = {
+			any_other_country = { exists = yes }
+		}
+	}
+}

@@ -1,0 +1,194 @@
+characters = {
+    WSB_mr_wosb = {
+        name = "WSB_mr_wosb"
+        portraits = {
+            civilian = {
+                large = GFX_portrait_mr_wosb
+                small = GFX_portrait_mr_wosb_small
+            }
+        }
+        country_leader = {
+            ideology = despotism
+            expire = "1950.1.1.1"
+            id = -1
+            traits = {
+                wosb_orange_architect
+            }
+        }
+    }
+
+    WSB_mr_bsow = {
+        name = "WSB_mr_bsow"
+        portraits = {
+            civilian = {
+                large = GFX_portrait_mr_bsow
+                small = GFX_portrait_mr_bsow_small
+            }
+        }
+        country_leader = {
+            ideology = fascism_ideology
+            expire = "1950.1.1.1"
+            id = -1
+            traits = {
+                wosb_blue_saboteur
+            }
+        }
+    }
+
+
+    # Синий еретик — предводитель второй (BSOW) ереси.
+    # Набирается в стране в history (как «спящий» персонаж без роли),
+    # а в событии wosb_heresy.1 получает роль лидера фашистов и возглавляет мятеж.
+    WSB_mr_bsow_heretic = {
+        name = "WSB_mr_bsow_heretic"
+        portraits = {
+            civilian = {
+                large = GFX_portrait_mr_bsow
+                small = GFX_portrait_mr_bsow_small
+            }
+        }
+    }
+
+    # =========================================================
+    #  ПОЛИТИЧЕСКИЕ СОВЕТНИКИ WOSB INC
+    #  (портреты — ванильные спрайты GFX_idea_generic_political_advisor_europe_*)
+    # =========================================================
+
+    WSB_advisor_llm_architect = {
+        name = WSB_advisor_llm_architect
+        portraits = {
+            civilian = {
+                small = "GFX_idea_generic_political_advisor_europe_1"
+            }
+        }
+        advisor = {
+            slot = political_advisor
+            idea_token = WSB_advisor_llm_architect
+            allowed = {
+                original_tag = WSB
+            }
+            traits = {
+                technocrat
+            }
+            cost = 100
+            ai_will_do = {
+                factor = 1.0
+            }
+        }
+    }
+
+    WSB_advisor_python_evangelist = {
+        name = WSB_advisor_python_evangelist
+        portraits = {
+            civilian = {
+                small = "GFX_idea_generic_political_advisor_europe_2"
+            }
+        }
+        advisor = {
+            slot = political_advisor
+            idea_token = WSB_advisor_python_evangelist
+            allowed = {
+                original_tag = WSB
+            }
+            traits = {
+                ideological_crusader
+            }
+            cost = 100
+            ai_will_do = {
+                factor = 1.0
+            }
+        }
+    }
+
+    WSB_advisor_cpp_memleak_master = {
+        name = WSB_advisor_cpp_memleak_master
+        portraits = {
+            civilian = {
+                small = "GFX_idea_generic_political_advisor_europe_3"
+            }
+        }
+        advisor = {
+            slot = political_advisor
+            idea_token = WSB_advisor_cpp_memleak_master
+            allowed = {
+                original_tag = WSB
+            }
+            traits = {
+                prince_of_terror
+            }
+            cost = 100
+            ai_will_do = {
+                factor = 1.0
+            }
+        }
+    }
+
+    WSB_advisor_storage_admin = {
+        name = WSB_advisor_storage_admin
+        portraits = {
+            civilian = {
+                small = "GFX_idea_generic_political_advisor_europe_4"
+            }
+        }
+        advisor = {
+            slot = political_advisor
+            idea_token = WSB_advisor_storage_admin
+            allowed = {
+                original_tag = WSB
+            }
+            traits = {
+                captain_of_industry
+            }
+            cost = 100
+            ai_will_do = {
+                factor = 1.0
+            }
+        }
+    }
+
+    WSB_advisor_monetization_director = {
+        name = WSB_advisor_monetization_director
+        portraits = {
+            civilian = {
+                small = "GFX_idea_generic_political_advisor_europe_5"
+            }
+        }
+        advisor = {
+            slot = political_advisor
+            idea_token = WSB_advisor_monetization_director
+            allowed = {
+                original_tag = WSB
+            }
+            traits = {
+                silent_workhorse
+            }
+            cost = 100
+            ai_will_do = {
+                factor = 1.0
+            }
+        }
+    }
+
+    WSB_advisor_war_industrialist = {
+        name = WSB_advisor_war_industrialist
+        portraits = {
+            civilian = {
+                small = "GFX_idea_generic_political_advisor_europe_6"
+            }
+        }
+        advisor = {
+            slot = political_advisor
+            idea_token = WSB_advisor_war_industrialist
+            allowed = {
+                original_tag = WSB
+            }
+            traits = {
+                war_industrialist
+            }
+            cost = 100
+            ai_will_do = {
+                factor = 1.0
+            }
+        }
+    }
+}

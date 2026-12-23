@@ -1,0 +1,86 @@
+# =========================================================
+# On-actions for the "In the 20th Century There Is Nothing
+# But War" mode.
+# =========================================================
+
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = wosb_only_war
+						option = YES
+					}
+				}
+				# The rule was enabled before the game started:
+				# offer the activation event to human players on day one.
+				# Activation itself runs from the event button inside hidden_effect.
+				every_country = {
+					limit = { is_ai = no }
+					country_event = { id = wosb_only_war.2 }
+				}
+			}
+			else = {
+				# No rule: offer the mode to human players on the first day.
+				every_country = {
+					limit = { is_ai = no }
+					country_event = { id = wosb_only_war.1 }
+				}
+			}
+		}
+	}
+
+	# Light monthly upkeep: only grant the base mode law to countries
+	# that do not have it yet. Rules and pacts are handled once at activation.
+	on_monthly = {
+		effect = {
+			if = {
+				limit = { has_global_flag = wosb_only_war_active }
+				wosb_only_war_maintain = yes
+			}
+		}
+	}
+
+	# Weekly escalation: exactly one random country declares war on one random
+	# country it is not yet at war with. No loops over all countries here.
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { has_global_flag = wosb_only_war_active }
+				wosb_only_war_weekly_escalation = yes
+			}
+		}
+	}
+
+	# Secret "BSOW Heresy" branch: remember victories in WSB civil wars.
+	# ROOT is the winner, FROM is the annexed side.
+	on_civil_war_end = {
+		effect = {
+			if = {
+				limit = {
+					ROOT = {
+						tag = WSB
+						has_country_flag = wosb_bsow_war_started
+					}
+				}
+				ROOT = {
+					clr_country_flag = wosb_bsow_war_started
+					set_country_flag = wosb_bsow_war_won
+				}
+			}
+			else_if = {
+				limit = {
+					ROOT = {
+						tag = WSB
+						NOT = { has_country_flag = wosb_civil_war_won }
+					}
+				}
+				ROOT = {
+					set_country_flag = wosb_civil_war_won
+				}
+			}
+		}
+	}
+
+}

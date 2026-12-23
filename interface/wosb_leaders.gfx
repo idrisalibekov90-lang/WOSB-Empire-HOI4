@@ -1,0 +1,53 @@
+spriteTypes = {
+
+	spriteType = {
+		name = "GFX_portrait_mr_wosb"
+		texturefile = "gfx/leaders/WSB/portrait_mr_wosb.tga"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_mr_wosb_small"
+		texturefile = "gfx/leaders/WSB/portrait_mr_wosb_small.tga"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_mr_bsow"
+		texturefile = "gfx/leaders/WSB/portrait_mr_bsow.tga"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_mr_bsow_small"
+		texturefile = "gfx/leaders/WSB/portrait_mr_bsow_small.tga"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_mr_wosb_god"
+		texturefile = "gfx/leaders/WSB/portrait_mr_wosb_god.tga"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_mr_wosb_god_small"
+		texturefile = "gfx/leaders/WSB/portrait_mr_wosb_god_small.tga"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_mr_bsow_god"
+		texturefile = "gfx/leaders/WSB/portrait_mr_bsow_god.tga"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_mr_bsow_god_small"
+		texturefile = "gfx/leaders/WSB/portrait_mr_bsow_god_small.tga"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_wosb_eldritch"
+		texturefile = "gfx/leaders/WSB/portrait_wosb_eldritch.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_wosb_eldritch_small"
+		texturefile = "gfx/leaders/WSB/portrait_wosb_eldritch_small.dds"
+	}
+
+}

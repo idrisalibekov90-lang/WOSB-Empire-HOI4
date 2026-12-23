@@ -1,0 +1,67 @@
+#############################
+# WOSB Empire (WSB) - starting army in Dagestan and the Caucasus
+# Every spawn province belongs to states 232 / 235 / 827.
+#############################
+
+division_template = {
+    name = "WOSB Infantry Division"
+    regiments = {
+        infantry = { x = 0 y = 0 }
+        infantry = { x = 0 y = 1 }
+        infantry = { x = 0 y = 2 }
+        infantry = { x = 1 y = 0 }
+        infantry = { x = 1 y = 1 }
+        infantry = { x = 1 y = 2 }
+        infantry = { x = 2 y = 0 }
+        infantry = { x = 2 y = 1 }
+        infantry = { x = 2 y = 2 }
+    }
+    support = {
+        artillery = { x = 0 y = 0 }
+    }
+}
+
+units = {
+    division = {
+        name = "1st Dagestan Division"
+        location = 6701 # Makhachkala (state 232, Dagestan)
+        division_template = "WOSB Infantry Division"
+        start_experience_factor = 0.2
+        start_equipment_factor = 0.3
+    }
+    division = {
+        name = "2nd Dagestan Division"
+        location = 6701 # Makhachkala (state 232, Dagestan)
+        division_template = "WOSB Infantry Division"
+        start_experience_factor = 0.2
+        start_equipment_factor = 0.3
+    }
+    division = {
+        name = "Derbent Guard Division"
+        location = 7624 # Derbent (state 232, Dagestan)
+        division_template = "WOSB Infantry Division"
+        start_experience_factor = 0.2
+        start_equipment_factor = 0.3
+    }
+    division = {
+        name = "Caspian Infantry Division"
+        location = 3668 # Dagestan (state 232)
+        division_template = "WOSB Infantry Division"
+        start_experience_factor = 0.2
+        start_equipment_factor = 0.3
+    }
+    division = {
+        name = "Stavropol Reserve Division"
+        location = 11696 # Stavropol (state 235)
+        division_template = "WOSB Infantry Division"
+        start_experience_factor = 0.2
+        start_equipment_factor = 0.3
+    }
+    division = {
+        name = "Kabardin Mountain Division"
+        location = 11614 # Kabardino-Balkaria (state 827)
+        division_template = "WOSB Infantry Division"
+        start_experience_factor = 0.2
+        start_equipment_factor = 0.3
+    }
+}

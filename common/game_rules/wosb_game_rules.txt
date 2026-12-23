@@ -1,0 +1,21 @@
+# =========================================================
+# Game rule: "In the 20th Century There Is Nothing But War"
+# Enables the all-against-all mode from the very first day.
+# =========================================================
+
+wosb_only_war = {
+	name = "RULE_WOSB_ONLY_WAR"
+	group = "RULE_GROUP_GAMEPLAY"
+	icon = "GFX_wargoals"
+	default = {
+		name = NO
+		text = "RULE_OPTION_NO"
+		desc = "RULE_WOSB_ONLY_WAR_NO_DESC"
+	}
+	option = {
+		name = YES
+		text = "RULE_OPTION_YES"
+		desc = "RULE_WOSB_ONLY_WAR_YES_DESC"
+		allow_achievements = no
+	}
+}

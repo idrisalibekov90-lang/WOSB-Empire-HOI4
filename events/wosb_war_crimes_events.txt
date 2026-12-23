@@ -1,0 +1,200 @@
+add_namespace = wosb_crimes
+
+# ============================================================
+# World news 1: "Atrocities on the occupied lands of the WOSB Empire"
+# Fires once while WSB is at war and holds non-core territory.
+# ============================================================
+news_event = {
+	id = wosb_crimes.1
+	major = yes
+	title = wosb_crimes.1.t
+	desc = wosb_crimes.1.d
+	picture = GFX_report_event_generic_riot
+	fire_only_once = yes
+	is_triggered_only = no
+	mean_time_to_happen = {
+		days = 15
+	}
+	trigger = {
+		NOT = { has_global_flag = wosb_war_crimes_exposed }
+		any_country = {
+			tag = WSB
+			exists = yes
+			has_war = yes
+		}
+		any_state = {
+			is_controlled_by = WSB
+			NOT = { is_core_of = WSB }
+			is_capital = no
+		}
+	}
+	immediate = {
+		set_global_flag = wosb_war_crimes_exposed
+	}
+	option = {
+		name = wosb_crimes.1.a
+		trigger = {
+			tag = WSB
+		}
+		add_named_threat = {
+			threat = 10
+			name = wosb_crimes_threat
+		}
+		add_war_support = 0.05
+	}
+	option = {
+		name = wosb_crimes.1.b
+		trigger = {
+			has_government = democratic
+		}
+		add_war_support = 0.05
+		add_opinion_modifier = {
+			target = WSB
+			modifier = wosb_war_crimes_outrage
+		}
+	}
+	option = {
+		name = wosb_crimes.1.c
+		add_opinion_modifier = {
+			target = WSB
+			modifier = wosb_war_crimes_outrage
+		}
+	}
+}
+
+# ============================================================
+# Country event 2: "Great powers react" (ENG, FRA, USA, SOV, GER)
+# 10-20 days after the news, once per country.
+# ============================================================
+country_event = {
+	id = wosb_crimes.2
+	title = wosb_crimes.2.t
+	desc = wosb_crimes.2.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = no
+	mean_time_to_happen = {
+		days = 15
+	}
+	trigger = {
+		has_global_flag = wosb_war_crimes_exposed
+		NOT = { has_country_flag = wosb_crimes_reacted }
+		is_major = yes
+		OR = {
+			tag = ENG
+			tag = FRA
+			tag = USA
+			tag = SOV
+			tag = GER
+		}
+		NOT = { has_war_with = WSB }
+		NOT = { is_subject_of = WSB }
+	}
+	option = {
+		name = wosb_crimes.2.a
+		add_opinion_modifier = {
+			target = WSB
+			modifier = wosb_war_crimes_outrage
+		}
+		add_opinion_modifier = {
+			target = WSB
+			modifier = wosb_sanctions_embargo
+		}
+		WSB = {
+			add_stability = -0.02
+		}
+		add_war_support = 0.05
+		set_country_flag = wosb_crimes_reacted
+	}
+	option = {
+		name = wosb_crimes.2.b
+		trigger = {
+			is_major = yes
+			NOT = { has_war_with = WSB }
+		}
+		add_opinion_modifier = {
+			target = WSB
+			modifier = wosb_war_crimes_outrage
+		}
+		create_wargoal = {
+			type = annex_everything
+			target = WSB
+		}
+		set_country_flag = wosb_crimes_reacted
+	}
+	option = {
+		name = wosb_crimes.2.c
+		trigger = {
+			OR = {
+				has_government = neutrality
+				has_government = fascism
+			}
+		}
+		add_opinion_modifier = {
+			target = WSB
+			modifier = wosb_war_crimes_outrage
+		}
+		set_country_flag = wosb_crimes_reacted
+	}
+}
+
+# ============================================================
+# World news 3: "Total purge of the unsubdued megacities"
+# Fires when WSB seizes a major world capital.
+# ============================================================
+news_event = {
+	id = wosb_crimes.3
+	major = yes
+	title = wosb_crimes.3.t
+	desc = wosb_crimes.3.d
+	picture = GFX_news_event_generic_ruins
+	fire_only_once = yes
+	is_triggered_only = no
+	mean_time_to_happen = {
+		days = 15
+	}
+	trigger = {
+		NOT = { has_global_flag = wosb_capitals_cleansed }
+		any_state = {
+			is_capital = yes
+			is_controlled_by = WSB
+			OR = {
+				region = 1
+				region = 19
+				region = 8
+				region = 133
+				region = 117
+			}
+		}
+	}
+	immediate = {
+		set_global_flag = wosb_capitals_cleansed
+	}
+	option = {
+		name = wosb_crimes.3.a
+		trigger = {
+			tag = WSB
+		}
+		add_named_threat = {
+			threat = 15
+			name = wosb_crimes_threat
+		}
+		add_war_support = 0.05
+	}
+	option = {
+		name = wosb_crimes.3.b
+		trigger = {
+			has_government = democratic
+		}
+		add_opinion_modifier = {
+			target = WSB
+			modifier = wosb_war_crimes_outrage
+		}
+	}
+	option = {
+		name = wosb_crimes.3.c
+		add_opinion_modifier = {
+			target = WSB
+			modifier = wosb_war_crimes_outrage
+		}
+	}
+}

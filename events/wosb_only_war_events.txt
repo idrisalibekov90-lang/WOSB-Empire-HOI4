@@ -1,0 +1,568 @@
+# =========================================================
+# "In the 20th Century There Is Nothing But War" mode:
+# starting events and periodic brutality events.
+# =========================================================
+
+add_namespace = wosb_only_war
+
+# =========================================================
+# Starting event: offered to human players on the first day
+# when the game rule was NOT enabled before the game start.
+# =========================================================
+country_event = {
+	id = wosb_only_war.1
+	title = wosb_only_war.1.t
+	desc = wosb_only_war.1.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+
+	option = {
+		name = wosb_only_war.1.a
+		ai_chance = {
+			base = 1
+		}
+		hidden_effect = {
+			wosb_only_war_activate = yes
+			set_country_flag = wosb_only_war_player_enabled
+		}
+		custom_effect_tooltip = WOSB_ONLY_WAR_ACTIVATE_TT
+	}
+	option = {
+		name = wosb_only_war.1.b
+		ai_chance = {
+			base = 100
+		}
+		set_country_flag = wosb_only_war_player_declined
+	}
+}
+
+# =========================================================
+# Notification event: the mode was activated by the game rule
+# before the game start.
+# =========================================================
+country_event = {
+	id = wosb_only_war.2
+	title = wosb_only_war.2.t
+	desc = wosb_only_war.2.d
+	picture = GFX_report_event_generic_ruins
+	is_triggered_only = yes
+
+	option = {
+		name = wosb_only_war.2.a
+		ai_chance = {
+			base = 100
+		}
+		hidden_effect = {
+			wosb_only_war_activate = yes
+			set_country_flag = wosb_only_war_notified_by_rule
+		}
+		custom_effect_tooltip = WOSB_ONLY_WAR_ACTIVATE_TT
+	}
+}
+
+# =========================================================
+# Escalation waves (hidden, fired on the coordinator country WSB).
+# Scheduled by wosb_only_war_activate with delays so the engine
+# never processes all war declarations in a single tick.
+# =========================================================
+
+# 100. Wave 1 (day 1): major powers declare war on each other.
+country_event = {
+	id = wosb_only_war.100
+	title = wosb_only_war.100.t
+	desc = wosb_only_war.100.d
+	picture = GFX_report_event_generic_rifles
+	is_triggered_only = yes
+	fire_only_once = yes
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { has_global_flag = wosb_only_war_active }
+			wosb_only_war_wave_majors = yes
+		}
+	}
+	option = {
+		name = wosb_only_war.100.a
+	}
+}
+
+# 101. Wave 2 (15 days later): middle powers attack their neighbors.
+country_event = {
+	id = wosb_only_war.101
+	title = wosb_only_war.101.t
+	desc = wosb_only_war.101.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	fire_only_once = yes
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { has_global_flag = wosb_only_war_active }
+			wosb_only_war_wave_mids = yes
+		}
+	}
+	option = {
+		name = wosb_only_war.101.a
+	}
+}
+
+# 102. Wave 3 (30 days after activation): minor countries attack their neighbors.
+country_event = {
+	id = wosb_only_war.102
+	title = wosb_only_war.102.t
+	desc = wosb_only_war.102.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	fire_only_once = yes
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { has_global_flag = wosb_only_war_active }
+			wosb_only_war_wave_minors = yes
+		}
+	}
+	option = {
+		name = wosb_only_war.102.a
+	}
+}
+
+# =========================================================
+# Periodic event pool (8 events).
+# Fires for a country at war while the mode is active,
+# with a shared cooldown to avoid piling up events.
+# =========================================================
+
+# 10. Reprisal sweeps in occupied cities
+country_event = {
+	id = wosb_only_war.10
+	title = wosb_only_war.10.t
+	desc = wosb_only_war.10.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = no
+	mean_time_to_happen = {
+		days = 640
+	}
+	trigger = {
+		has_global_flag = wosb_only_war_active
+		has_war = yes
+		OR = {
+			NOT = { has_country_flag = wosb_only_war_event_cooldown }
+			has_country_flag = {
+				flag = wosb_only_war_event_cooldown
+				days > 90
+			}
+		}
+	}
+	immediate = {
+		set_country_flag = wosb_only_war_event_cooldown
+	}
+	option = {
+		name = wosb_only_war.10.a
+		ai_chance = {
+			base = 60
+		}
+		add_stability = -0.05
+		add_manpower = -2500
+		add_timed_idea = {
+			idea = wosb_only_war_reprisal_terror
+			days = 180
+		}
+	}
+	option = {
+		name = wosb_only_war.10.b
+		ai_chance = {
+			base = 40
+		}
+		add_political_power = -50
+		add_stability = 0.04
+		add_timed_idea = {
+			idea = wosb_only_war_restraint
+			days = 180
+		}
+	}
+}
+
+# 11. Total mobilization and conversion of civilian factories
+country_event = {
+	id = wosb_only_war.11
+	title = wosb_only_war.11.t
+	desc = wosb_only_war.11.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = no
+	mean_time_to_happen = {
+		days = 720
+	}
+	trigger = {
+		has_global_flag = wosb_only_war_active
+		has_war = yes
+		OR = {
+			NOT = { has_country_flag = wosb_only_war_event_cooldown }
+			has_country_flag = {
+				flag = wosb_only_war_event_cooldown
+				days > 90
+			}
+		}
+	}
+	immediate = {
+		set_country_flag = wosb_only_war_event_cooldown
+	}
+	option = {
+		name = wosb_only_war.11.a
+		ai_chance = {
+			base = 65
+		}
+		add_stability = -0.06
+		add_manpower = -3000
+		add_war_support = 0.05
+		add_timed_idea = {
+			idea = wosb_only_war_total_mobilization
+			days = 180
+		}
+	}
+	option = {
+		name = wosb_only_war.11.b
+		ai_chance = {
+			base = 35
+		}
+		add_political_power = -40
+		add_stability = 0.03
+		add_timed_idea = {
+			idea = wosb_only_war_civilian_conversion
+			days = 180
+		}
+	}
+}
+
+# 12. Burning archives and museums for fuel and metal
+country_event = {
+	id = wosb_only_war.12
+	title = wosb_only_war.12.t
+	desc = wosb_only_war.12.d
+	picture = GFX_report_event_generic_ruins
+	is_triggered_only = no
+	mean_time_to_happen = {
+		days = 900
+	}
+	trigger = {
+		has_global_flag = wosb_only_war_active
+		has_war = yes
+		OR = {
+			NOT = { has_country_flag = wosb_only_war_event_cooldown }
+			has_country_flag = {
+				flag = wosb_only_war_event_cooldown
+				days > 90
+			}
+		}
+	}
+	immediate = {
+		set_country_flag = wosb_only_war_event_cooldown
+	}
+	option = {
+		name = wosb_only_war.12.a
+		ai_chance = {
+			base = 55
+		}
+		add_stability = -0.04
+		add_fuel = 5000
+		add_timed_idea = {
+			idea = wosb_only_war_burnt_archives
+			days = 180
+		}
+	}
+	option = {
+		name = wosb_only_war.12.b
+		ai_chance = {
+			base = 45
+		}
+		add_political_power = -45
+		add_stability = 0.05
+		add_timed_idea = {
+			idea = wosb_only_war_preserved_heritage
+			days = 180
+		}
+	}
+}
+
+# 13. Mass famine and refugees
+country_event = {
+	id = wosb_only_war.13
+	title = wosb_only_war.13.t
+	desc = wosb_only_war.13.d
+	picture = GFX_report_event_generic_calm_farmers
+	is_triggered_only = no
+	mean_time_to_happen = {
+		days = 680
+	}
+	trigger = {
+		has_global_flag = wosb_only_war_active
+		has_war = yes
+		OR = {
+			NOT = { has_country_flag = wosb_only_war_event_cooldown }
+			has_country_flag = {
+				flag = wosb_only_war_event_cooldown
+				days > 90
+			}
+		}
+	}
+	immediate = {
+		set_country_flag = wosb_only_war_event_cooldown
+	}
+	option = {
+		name = wosb_only_war.13.a
+		ai_chance = {
+			base = 45
+		}
+		add_stability = -0.06
+		add_manpower = -3000
+		add_war_support = 0.03
+		add_timed_idea = {
+			idea = wosb_only_war_requisition_food
+			days = 180
+		}
+	}
+	option = {
+		name = wosb_only_war.13.b
+		ai_chance = {
+			base = 35
+		}
+		add_stability = -0.05
+		add_manpower = 1500
+		add_timed_idea = {
+			idea = wosb_only_war_forced_labor
+			days = 180
+		}
+	}
+	option = {
+		name = wosb_only_war.13.c
+		ai_chance = {
+			base = 20
+		}
+		add_political_power = -45
+		add_stability = 0.05
+		add_war_support = -0.03
+		add_timed_idea = {
+			idea = wosb_only_war_restraint
+			days = 180
+		}
+	}
+}
+
+# 14. Executions of panic-mongers
+country_event = {
+	id = wosb_only_war.14
+	title = wosb_only_war.14.t
+	desc = wosb_only_war.14.d
+	picture = GFX_report_event_generic_polish_machinegunners
+	is_triggered_only = no
+	mean_time_to_happen = {
+		days = 760
+	}
+	trigger = {
+		has_global_flag = wosb_only_war_active
+		has_war = yes
+		OR = {
+			NOT = { has_country_flag = wosb_only_war_event_cooldown }
+			has_country_flag = {
+				flag = wosb_only_war_event_cooldown
+				days > 90
+			}
+		}
+	}
+	immediate = {
+		set_country_flag = wosb_only_war_event_cooldown
+	}
+	option = {
+		name = wosb_only_war.14.a
+		ai_chance = {
+			base = 65
+		}
+		add_war_support = 0.05
+		add_stability = -0.04
+		add_manpower = -800
+		add_timed_idea = {
+			idea = wosb_only_war_hardened_divisions
+			days = 150
+		}
+	}
+	option = {
+		name = wosb_only_war.14.b
+		ai_chance = {
+			base = 35
+		}
+		add_political_power = -40
+		add_stability = 0.04
+		add_timed_idea = {
+			idea = wosb_only_war_restraint
+			days = 150
+		}
+	}
+}
+
+# 15. Labor armies
+country_event = {
+	id = wosb_only_war.15
+	title = wosb_only_war.15.t
+	desc = wosb_only_war.15.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = no
+	mean_time_to_happen = {
+		days = 820
+	}
+	trigger = {
+		has_global_flag = wosb_only_war_active
+		has_war = yes
+		OR = {
+			NOT = { has_country_flag = wosb_only_war_event_cooldown }
+			has_country_flag = {
+				flag = wosb_only_war_event_cooldown
+				days > 90
+			}
+		}
+	}
+	immediate = {
+		set_country_flag = wosb_only_war_event_cooldown
+	}
+	option = {
+		name = wosb_only_war.15.a
+		ai_chance = {
+			base = 60
+		}
+		add_stability = -0.07
+		add_war_support = 0.03
+		add_manpower = 1000
+		add_timed_idea = {
+			idea = wosb_only_war_forced_labor
+			days = 180
+		}
+	}
+	option = {
+		name = wosb_only_war.15.b
+		ai_chance = {
+			base = 40
+		}
+		add_political_power = -35
+		add_stability = 0.04
+		add_timed_idea = {
+			idea = wosb_only_war_restraint
+			days = 180
+		}
+	}
+}
+
+# 16. Refugees on the roads
+country_event = {
+	id = wosb_only_war.16
+	title = wosb_only_war.16.t
+	desc = wosb_only_war.16.d
+	picture = GFX_report_event_generic_truck
+	is_triggered_only = no
+	mean_time_to_happen = {
+		days = 700
+	}
+	trigger = {
+		has_global_flag = wosb_only_war_active
+		has_war = yes
+		OR = {
+			NOT = { has_country_flag = wosb_only_war_event_cooldown }
+			has_country_flag = {
+				flag = wosb_only_war_event_cooldown
+				days > 90
+			}
+		}
+	}
+	immediate = {
+		set_country_flag = wosb_only_war_event_cooldown
+	}
+	option = {
+		name = wosb_only_war.16.a
+		ai_chance = {
+			base = 40
+		}
+		add_stability = -0.05
+		add_manpower = -1500
+		add_timed_idea = {
+			idea = wosb_only_war_refugee_cordon
+			days = 150
+		}
+	}
+	option = {
+		name = wosb_only_war.16.b
+		ai_chance = {
+			base = 30
+		}
+		add_political_power = -35
+		add_stability = 0.03
+		add_timed_idea = {
+			idea = wosb_only_war_quarantine_camps
+			days = 150
+		}
+	}
+	option = {
+		name = wosb_only_war.16.c
+		ai_chance = {
+			base = 30
+		}
+		add_stability = -0.05
+		add_manpower = 2500
+		add_war_support = 0.02
+		add_timed_idea = {
+			idea = wosb_only_war_refugee_labor
+			days = 150
+		}
+	}
+}
+
+# 17. Not one step back: hardening of divisions
+country_event = {
+	id = wosb_only_war.17
+	title = wosb_only_war.17.t
+	desc = wosb_only_war.17.d
+	picture = GFX_report_event_generic_rifles
+	is_triggered_only = no
+	mean_time_to_happen = {
+		days = 600
+	}
+	trigger = {
+		has_global_flag = wosb_only_war_active
+		has_war = yes
+		OR = {
+			NOT = { has_country_flag = wosb_only_war_event_cooldown }
+			has_country_flag = {
+				flag = wosb_only_war_event_cooldown
+				days > 90
+			}
+		}
+	}
+	immediate = {
+		set_country_flag = wosb_only_war_event_cooldown
+	}
+	option = {
+		name = wosb_only_war.17.a
+		ai_chance = {
+			base = 60
+		}
+		add_war_support = 0.04
+		add_stability = -0.04
+		add_manpower = -1200
+		add_timed_idea = {
+			idea = wosb_only_war_not_one_step_back
+			days = 120
+		}
+	}
+	option = {
+		name = wosb_only_war.17.b
+		ai_chance = {
+			base = 40
+		}
+		add_political_power = -30
+		add_stability = 0.05
+		add_war_support = -0.03
+		add_timed_idea = {
+			idea = wosb_only_war_restraint
+			days = 150
+		}
+	}
+}

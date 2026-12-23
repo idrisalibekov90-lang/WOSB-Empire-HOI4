@@ -1,0 +1,23 @@
+wosb_caucasus_category = {
+    icon = GFX_decision_category_generic_mountain_fortification
+    priority = 100
+    visible_when_empty = no
+    allowed = {
+        original_tag = WSB
+    }
+    visible = {
+        has_completed_focus = WOS_great_caucasian_defense
+    }
+}
+
+wosb_heresy_decisions = {
+    icon = GFX_decision_category_generic_monarchism
+    priority = 90
+    visible_when_empty = no
+    allowed = {
+        original_tag = WSB
+    }
+    visible = {
+        has_country_flag = { flag = wosb_god_declared_flag days > 1825 }
+    }
+}

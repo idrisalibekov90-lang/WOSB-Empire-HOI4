@@ -1,0 +1,66 @@
+add_namespace = wosb_news
+
+# =========================================================
+#  ГАЗЕТНЫЕ НОВОСТИ WOSB EMPIRE
+#  (новостные события при завершении ключевых фокусов)
+# =========================================================
+
+# 1. После фокуса «The 50/50 Split in WOSB INC»
+news_event = {
+    id = wosb_news.1
+    title = wosb_news.1.t
+    desc = wosb_news.1.d
+    picture = GFX_news_event_wosb_split
+    major = yes
+    is_triggered_only = yes
+
+    option = {
+        name = wosb_news.1.a
+        set_country_flag = wosb_split_news_seen
+    }
+}
+
+# 2. После фокуса «Pure Language» (оранжевый путь Мистера WOSB)
+news_event = {
+    id = wosb_news.2
+    title = wosb_news.2.t
+    desc = wosb_news.2.d
+    picture = GFX_news_event_wosb_pure
+    major = yes
+    is_triggered_only = yes
+
+    option = {
+        name = wosb_news.2.a
+        set_country_flag = wosb_pure_path_declared
+    }
+}
+
+# 3. После фокуса «Dirty C++ Coder» (синий путь Мистера BSOW)
+news_event = {
+    id = wosb_news.3
+    title = wosb_news.3.t
+    desc = wosb_news.3.d
+    picture = GFX_news_event_wosb_dirty_cpp
+    major = yes
+    is_triggered_only = yes
+
+    option = {
+        name = wosb_news.3.a
+        set_country_flag = wosb_dirty_path_declared
+    }
+}
+
+# 4. После фокуса «Civil War!» (начало Гражданской войны братьев)
+news_event = {
+    id = wosb_news.4
+    title = wosb_news.4.t
+    desc = wosb_news.4.d
+    picture = GFX_news_event_wosb_civil_war
+    major = yes
+    is_triggered_only = yes
+
+    option = {
+        name = wosb_news.4.a
+        set_country_flag = wosb_civil_war_declared
+    }
+}

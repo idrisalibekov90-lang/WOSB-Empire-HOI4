@@ -1,0 +1,258 @@
+# =========================================================
+#  Гражданская война в WOSB INC
+#  Столица игрока: 232 (Махачкала, Дагестан) — задана в history/countries
+#  и НЕ входит в states мятежников.
+#  В start_civil_war параметр capital — это столица МЯТЕЖНИКОВ (235, Ставрополь).
+#  Мятежники получают соседние кавказские регионы:
+#    231 Грузия, 235 Ставрополь, 821 Чечня-Ингушетия,
+#    827 Кабардино-Балкария, 828 Северная Осетия.
+#  У игрока остаются 232 (столица), 229 (Баку), 233 и 826.
+# =========================================================
+
+add_namespace = wosb
+
+country_event = {
+    id = wosb.1
+    title = wosb.1.t
+    desc = wosb.1.d
+    is_triggered_only = yes
+
+    # Война: идеология мятежников всегда противоположна правящей партии,
+    # поэтому civil war гарантированно запускается и в оранжевой, и в синей ветке.
+    option = {
+        name = wosb.1.a
+        if = {
+            limit = {
+                has_government = fascism
+            }
+            start_civil_war = {
+                ruling_party = fascism
+                ideology = neutrality
+                size = 0.5
+                capital = 235
+                states = { 231 235 821 827 828 }
+            }
+        }
+        else = {
+            start_civil_war = {
+                ruling_party = neutrality
+                ideology = fascism
+                size = 0.5
+                capital = 235
+                states = { 231 235 821 827 828 }
+            }
+        }
+        add_war_support = 0.20
+        set_country_flag = wosb_civil_war_started
+    }
+
+    # Мирное завершение кризиса: война не начинается, негативных эффектов не остаётся.
+    option = {
+        name = wosb.1.b
+        add_political_power = 100
+        add_stability = 0.10
+        set_country_flag = wosb_civil_war_averted
+    }
+}
+
+# =========================================================
+#  ПУТЬ 1: серия пограничных стычек с СССР
+# =========================================================
+
+# Первый пограничный инцидент
+country_event = {
+    id = wosb.2
+    title = wosb.2.t
+    desc = wosb.2.d
+    picture = GFX_report_event_german_polish_border
+    is_triggered_only = yes
+
+    option = {
+        name = wosb.2.a
+        add_war_support = 0.05
+        country_event = { id = wosb.3 days = 20 random_days = 10 }
+    }
+}
+
+# Второй инцидент на границе
+country_event = {
+    id = wosb.3
+    title = wosb.3.t
+    desc = wosb.3.d
+    picture = GFX_report_event_SOV_mongolia_fortify_border
+    is_triggered_only = yes
+
+    option = {
+        name = wosb.3.a
+        add_war_support = 0.05
+        army_experience = 10
+        country_event = { id = wosb.4 days = 20 random_days = 10 }
+    }
+}
+
+# Третий инцидент: провокации продолжаются
+country_event = {
+    id = wosb.4
+    title = wosb.4.t
+    desc = wosb.4.d
+    picture = GFX_report_event_soviet_in_riga
+    is_triggered_only = yes
+
+    option = {
+        name = wosb.4.a
+        add_war_support = 0.05
+        add_political_power = 25
+    }
+}
+
+# =========================================================
+#  ПУТЬ 1: тайные переговоры в Кремле (событие для СССР)
+# =========================================================
+
+country_event = {
+    id = wosb.5
+    title = wosb.5.t
+    desc = wosb.5.d
+    picture = GFX_report_event_stalin_meeting
+    is_triggered_only = yes
+
+    # Москва соглашается отпустить WSB (80%)
+    option = {
+        name = wosb.5.a
+        ai_chance = { base = 80 }
+        set_autonomy = {
+            target = WSB
+            autonomy_state = autonomy_free
+        }
+        WSB = { country_event = { id = wosb.6 days = 1 } }
+    }
+
+    # Москва отказывает (20%)
+    option = {
+        name = wosb.5.b
+        ai_chance = { base = 20 }
+        WSB = { country_event = { id = wosb.7 days = 1 } }
+    }
+}
+
+# WSB узнаёт о согласии Кремля
+country_event = {
+    id = wosb.6
+    title = wosb.6.t
+    desc = wosb.6.d
+    picture = GFX_report_event_generic_sign_treaty2
+    is_triggered_only = yes
+
+    option = {
+        name = wosb.6.a
+        add_political_power = 100
+        add_stability = 0.05
+        add_war_support = 0.05
+    }
+}
+
+# WSB узнаёт об отказе Кремля
+country_event = {
+    id = wosb.7
+    title = wosb.7.t
+    desc = wosb.7.d
+    picture = GFX_report_event_stalin_01
+    is_triggered_only = yes
+
+    option = {
+        name = wosb.7.a
+        add_war_support = 0.10
+        add_stability = -0.05
+    }
+}
+
+# =========================================================
+#  ПУТЬ 2: массовые забастовки и гражданская война
+# =========================================================
+
+country_event = {
+    id = wosb.8
+    title = wosb.8.t
+    desc = wosb.8.d
+    picture = GFX_report_event_worker_protests
+    is_triggered_only = yes
+
+    option = {
+        name = wosb.8.a
+        add_stability = -0.10
+        add_war_support = 0.10
+        if = {
+            limit = { has_civil_war = no }
+            start_civil_war = {
+                ruling_party = neutrality
+                ideology = fascism
+                size = 0.5
+                capital = 235
+                states = { 231 235 821 827 828 }
+            }
+        }
+    }
+}
+
+# =========================================================
+#  ПУТЬ 3: позорный мир Кремля после 1095 дней обороны
+# =========================================================
+
+country_event = {
+    id = wosb.9
+    title = wosb.9.t
+    desc = wosb.9.d
+    picture = GFX_report_event_FIN_armistice_of_moscow_negotiations
+    is_triggered_only = yes
+
+    option = {
+        name = wosb.9.a
+        white_peace = SOV
+        if = {
+            limit = { is_subject_of = SOV }
+            SOV = { end_puppet = WSB }
+        }
+        229 = { transfer_state_to = ROOT }
+        230 = { transfer_state_to = ROOT }
+        231 = { transfer_state_to = ROOT }
+        232 = { transfer_state_to = ROOT }
+        233 = { transfer_state_to = ROOT }
+        235 = { transfer_state_to = ROOT }
+        821 = { transfer_state_to = ROOT }
+        826 = { transfer_state_to = ROOT }
+        827 = { transfer_state_to = ROOT }
+        828 = { transfer_state_to = ROOT }
+        add_political_power = 150
+        add_stability = 0.10
+        add_war_support = 0.15
+    }
+}
+
+
+# =========================================================
+#  ПРОВОЗГЛАШЕНИЕ ЖИВОГО БОГА-ПРОРОКА
+#  (путь «С++ не должен существовать!», фокус WOS_post_no_cpp_god)
+# =========================================================
+
+country_event = {
+    id = wosb.10
+    title = wosb.10.t
+    desc = wosb.10.d
+    picture = GFX_news_event_wosb_living_god
+    is_triggered_only = yes
+
+    option = {
+        name = wosb.10.a
+        add_stability = -0.05
+        add_war_support = 0.10
+        add_political_power = 100
+        set_country_flag = wosb_living_god_proclaimed
+    }
+
+    option = {
+        name = wosb.10.b
+        add_stability = 0.05
+        add_political_power = 150
+        set_country_flag = wosb_living_god_proclaimed
+    }
+}

@@ -1,0 +1,33 @@
+spriteTypes = {
+
+	spriteType = {
+		name = "GFX_idea_wosb_split_corporation"
+		texturefile = "gfx/interface/ideas/idea_wosb_split_corporation.tga"
+	}
+
+	spriteType = {
+		name = "GFX_idea_wosb_pure_lang_idea"
+		texturefile = "gfx/interface/ideas/idea_wosb_pure_lang_idea.tga"
+	}
+
+	spriteType = {
+		name = "GFX_idea_wosb_dirty_cpp_idea"
+		texturefile = "gfx/interface/ideas/idea_wosb_dirty_cpp_idea.tga"
+	}
+
+	spriteType = {
+		name = "GFX_idea_wosb_wosb_ai_network"
+		texturefile = "gfx/interface/ideas/idea_wosb_wosb_ai_network.tga"
+	}
+
+	spriteType = {
+		name = "GFX_idea_wosb_bug_horde"
+		texturefile = "gfx/interface/ideas/idea_wosb_bug_horde.tga"
+	}
+
+	spriteType = {
+		name = "GFX_idea_wosb_fortress_grid"
+		texturefile = "gfx/interface/ideas/idea_wosb_fortress_grid.tga"
+	}
+
+}

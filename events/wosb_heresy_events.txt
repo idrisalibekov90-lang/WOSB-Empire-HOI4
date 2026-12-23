@@ -1,0 +1,327 @@
+add_namespace = wosb_heresy
+
+# =========================================================
+#  СЕКРЕТНАЯ ВЕТКА «ЕРЕСЬ BSOW»
+#  wosb_heresy.1 — вторая гражданская война (синие еретики)
+#  wosb_heresy.2 — «Пайтоновский стул» (Вечный Император)
+#  wosb_heresy.3 — «Победа Церкви»
+#  wosb_heresy.4 — «Да здравствует Бог-Пророк!»
+#  wosb_heresy.5 — «Вы признаете Великого Бога?» (для всех стран)
+#  wosb_heresy.6 — «Сбой в ядре Пайтоновского стула»
+#  wosb_heresy.7 — «Бунт техножрецов и расплавление контуров»
+#  wosb_heresy.8 — «Взрыв Тронного зала!»
+#  wosb_heresy.9 — «Спасение!» (возвращение Мистера WOSB)
+#  wosb_heresy.10 — «Оно встало» (альтернативный жуткий исход, 30%)
+# =========================================================
+
+# ---------------------------------------------------------
+# 1. Вторая гражданская война: Мистер BSOW возвращается
+# ---------------------------------------------------------
+country_event = {
+    id = wosb_heresy.1
+    title = wosb_heresy.1.t
+    desc = wosb_heresy.1.d
+    picture = GFX_news_event_wosb_civil_war
+    is_triggered_only = yes
+
+    option = {
+        name = wosb_heresy.1.a
+        if = {
+            limit = {
+                has_civil_war = no
+            }
+            # Прежний Мистер BSOW (если ещё числится в стране) уступает место
+            # вернувшемуся Синему еретику; новый персонаж уже набран в history.
+            if = {
+                limit = { has_character = WSB_mr_bsow }
+                retire_character = WSB_mr_bsow
+            }
+            WSB_mr_bsow_heretic = {
+                add_country_leader_role = {
+                    promote_leader = yes
+                    country_leader = {
+                        ideology = fascism_ideology
+                        traits = { wosb_blue_saboteur }
+                    }
+                }
+            }
+            start_civil_war = {
+                ruling_party = neutrality
+                ideology = fascism
+                size = 0.5
+                capital = 235
+                states = { 231 235 821 827 828 }
+                keep_all_characters = no
+                keep_political_leader = no
+                keep_political_party_members = no
+                set_cosmetic_tag = WSB_BLUE
+                set_party_name = {
+                    ideology = fascism
+                    long_name = WSB_heresy_party_long
+                    name = WSB_heresy_party
+                }
+            }
+            set_country_flag = wosb_bsow_war_started
+            add_war_support = 0.20
+        }
+    }
+}
+
+# ---------------------------------------------------------
+# 2. Пайтоновский стул
+# ---------------------------------------------------------
+country_event = {
+    id = wosb_heresy.2
+    title = wosb_heresy.2.t
+    desc = wosb_heresy.2.d
+    picture = GFX_news_event_wosb_pure
+    is_triggered_only = yes
+
+    option = {
+        name = wosb_heresy.2.a
+        add_political_power = 75
+        add_stability = 0.05
+        set_country_flag = wosb_python_throne_eternal
+    }
+}
+
+# ---------------------------------------------------------
+# 3. Победа Церкви
+# ---------------------------------------------------------
+country_event = {
+    id = wosb_heresy.3
+    title = wosb_heresy.3.t
+    desc = wosb_heresy.3.d
+    picture = GFX_news_event_wosb_living_god
+    is_triggered_only = yes
+
+    option = {
+        name = wosb_heresy.3.a
+        add_political_power = 50
+        add_stability = 0.05
+        add_war_support = 0.05
+        set_country_flag = wosb_church_victory
+    }
+}
+
+# ---------------------------------------------------------
+# 4. Да здравствует Бог-Пророк!
+# ---------------------------------------------------------
+country_event = {
+    id = wosb_heresy.4
+    title = wosb_heresy.4.t
+    desc = wosb_heresy.4.d
+    picture = GFX_news_event_wosb_living_god
+    is_triggered_only = yes
+
+    option = {
+        name = wosb_heresy.4.a
+        add_political_power = 100
+        add_war_support = 0.10
+        set_country_flag = wosb_god_emperor_declared
+        if = {
+            limit = { NOT = { has_country_leader_with_trait = wosb_living_god_prophet } }
+            if = {
+                limit = { has_country_leader_with_trait = wosb_emperor }
+                swap_ruler_traits = { remove = wosb_emperor add = wosb_living_god_prophet }
+            }
+            else_if = {
+                limit = { has_country_leader_with_trait = wosb_prophet_cpp }
+                swap_ruler_traits = { remove = wosb_prophet_cpp add = wosb_living_god_prophet }
+            }
+            else_if = {
+                limit = { has_country_leader_with_trait = wosb_orange_architect }
+                swap_ruler_traits = { remove = wosb_orange_architect add = wosb_living_god_prophet }
+            }
+            else = {
+                add_country_leader_trait = wosb_living_god_prophet
+            }
+        }
+        if = {
+            limit = { has_country_leader = { character = WSB_mr_wosb } }
+            WSB_mr_wosb = {
+                set_portraits = {
+                    civilian = {
+                        large = "GFX_portrait_mr_wosb_god"
+                        small = "GFX_portrait_mr_wosb_god_small"
+                    }
+                }
+            }
+            set_country_leader_portrait = { portrait = "GFX_portrait_mr_wosb_god" }
+            set_country_leader_description = { desc = "WSB_mr_wosb_god_desc" }
+        }
+    }
+}
+
+# ---------------------------------------------------------
+# 5. Вы признаете Великого Бога? (для всех остальных стран)
+# ---------------------------------------------------------
+country_event = {
+    id = wosb_heresy.5
+    title = wosb_heresy.5.t
+    desc = wosb_heresy.5.d
+    picture = GFX_news_event_wosb_living_god
+    is_triggered_only = yes
+
+    # Вариант А: признать Великого Бога
+    option = {
+        name = wosb_heresy.5.a
+        ai_chance = { base = 60 }
+        add_ideas = wosb_god_fearing_coward
+    }
+
+    # Вариант Б: отвергнуть ложного идола
+    option = {
+        name = wosb_heresy.5.b
+        ai_chance = { base = 40 }
+        add_ideas = wosb_proud_heretic
+    }
+}
+
+# ---------------------------------------------------------
+# 6. Сбой в ядре Пайтоновского стула
+# ---------------------------------------------------------
+country_event = {
+    id = wosb_heresy.6
+    title = wosb_heresy.6.t
+    desc = wosb_heresy.6.d
+    picture = GFX_news_event_generic_research_lab
+    is_triggered_only = yes
+
+    option = {
+        name = wosb_heresy.6.a
+        add_timed_idea = {
+            idea = wosb_python_core_leak
+            days = 70
+        }
+        country_event = { id = wosb_heresy.7 days = 35 }
+    }
+}
+
+# ---------------------------------------------------------
+# 7. Бунт техножрецов и расплавление контуров
+# ---------------------------------------------------------
+country_event = {
+    id = wosb_heresy.7
+    title = wosb_heresy.7.t
+    desc = wosb_heresy.7.d
+    picture = GFX_news_event_gathering_protest
+    is_triggered_only = yes
+
+    option = {
+        name = wosb_heresy.7.a
+        add_stability = -0.15
+        add_political_power = -100
+        country_event = { id = wosb_heresy.8 days = 35 }
+    }
+}
+
+# ---------------------------------------------------------
+# 8. Взрыв Тронного зала!
+# ---------------------------------------------------------
+country_event = {
+    id = wosb_heresy.8
+    title = wosb_heresy.8.t
+    desc = wosb_heresy.8.d
+    picture = GFX_news_event_german_reichstag_ruins
+    is_triggered_only = yes
+
+    option = {
+        name = wosb_heresy.8.a
+        if = {
+            limit = { has_idea = wosb_eternal_python_throne }
+            remove_ideas = wosb_eternal_python_throne
+        }
+        if = {
+            limit = { has_idea = wosb_python_core_leak }
+            remove_ideas = wosb_python_core_leak
+        }
+        add_ideas = wosb_throne_room_ruined
+        hidden_effect = {
+            random_list = {
+                # 70% — Мистер WOSB возвращается в нормальном облике
+                70 = {
+                    country_event = { id = wosb_heresy.9 days = 912 }
+                }
+                # 30% — из руин поднимается нечто иное
+                30 = {
+                    country_event = { id = wosb_heresy.10 days = 912 }
+                }
+            }
+        }
+    }
+}
+
+# ---------------------------------------------------------
+# 9. Спасение! Возвращение Мистера WOSB
+# ---------------------------------------------------------
+country_event = {
+    id = wosb_heresy.9
+    title = wosb_heresy.9.t
+    desc = wosb_heresy.9.d
+    picture = GFX_news_event_wosb_living_god
+    is_triggered_only = yes
+
+    option = {
+        name = wosb_heresy.9.a
+        if = {
+            limit = { has_idea = wosb_throne_room_ruined }
+            remove_ideas = wosb_throne_room_ruined
+        }
+        add_stability = 0.30
+        add_political_power = 200
+        add_ideas = wosb_emperor_returned
+        if = {
+            limit = {
+                has_country_leader = { character = WSB_mr_wosb }
+            }
+            WSB_mr_wosb = {
+                set_portraits = {
+                    civilian = {
+                        large = GFX_portrait_mr_wosb
+                        small = GFX_portrait_mr_wosb_small
+                    }
+                }
+            }
+            set_country_leader_portrait = { portrait = "GFX_portrait_mr_wosb" }
+            set_country_leader_name = { name = WSB_mr_wosb }
+            set_country_leader_description = { desc = "WSB_mr_wosb_desc" }
+        }
+    }
+}
+
+# ---------------------------------------------------------
+# 10. Оно встало (альтернативный жуткий исход, 30%)
+# ---------------------------------------------------------
+country_event = {
+    id = wosb_heresy.10
+    title = wosb_heresy.10.t
+    desc = wosb_heresy.10.d
+    picture = GFX_news_event_generic_ruins
+    is_triggered_only = yes
+
+    option = {
+        name = wosb_heresy.10.a
+        if = {
+            limit = { has_idea = wosb_throne_room_ruined }
+            remove_ideas = wosb_throne_room_ruined
+        }
+        add_ideas = wosb_eldritch_god
+        if = {
+            limit = {
+                has_country_leader = { character = WSB_mr_wosb }
+            }
+            WSB_mr_wosb = {
+                set_portraits = {
+                    civilian = {
+                        large = GFX_portrait_wosb_eldritch
+                        small = GFX_portrait_wosb_eldritch_small
+                    }
+                }
+            }
+            set_country_leader_portrait = { portrait = "GFX_portrait_wosb_eldritch" }
+            set_country_leader_name = { name = WSB_mr_wosb_eldritch_name }
+            set_country_leader_description = { desc = "WSB_mr_wosb_eldritch_desc" }
+        }
+    }
+}

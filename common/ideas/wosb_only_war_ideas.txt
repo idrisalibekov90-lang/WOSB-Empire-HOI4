@@ -1,0 +1,193 @@
+# =========================================================
+# National spirits for the "In the 20th Century There Is
+# Nothing But War" mode:
+#  - timed ideas for the periodic brutality events
+#  - the base global law granting instant wargoals
+# Hidden from the normal idea selection list.
+# =========================================================
+
+ideas = {
+	country = {
+
+		wosb_only_war_reprisal_terror = {
+			picture = wosb_dirty_cpp_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.10
+				resistance_damage_to_garrison = -0.20
+				compliance_gain = 0.05
+				stability_factor = -0.05
+			}
+		}
+
+		wosb_only_war_restraint = {
+			picture = wosb_fortress_grid
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				political_power_factor = -0.10
+				production_speed_buildings_factor = -0.10
+			}
+		}
+
+		wosb_only_war_total_mobilization = {
+			picture = wosb_fortress_grid
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.15
+				industrial_capacity_factory = 0.15
+				production_speed_arms_factory_factor = 0.15
+				training_time_factor = -0.10
+				stability_factor = -0.06
+			}
+		}
+
+		wosb_only_war_civilian_conversion = {
+			picture = wosb_bug_horde
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.10
+				production_speed_arms_factory_factor = 0.10
+				production_speed_buildings_factor = -0.10
+				stability_factor = 0.03
+			}
+		}
+
+		wosb_only_war_burnt_archives = {
+			picture = wosb_wosb_ai_network
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.12
+				army_attack_factor = 0.05
+				research_speed_factor = -0.10
+				stability_factor = -0.08
+			}
+		}
+
+		wosb_only_war_preserved_heritage = {
+			picture = wosb_pure_lang_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.10
+				stability_factor = 0.05
+				production_speed_buildings_factor = -0.10
+			}
+		}
+
+		wosb_only_war_requisition_food = {
+			picture = wosb_split_corporation
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				attrition = -0.15
+				supply_consumption_factor = -0.10
+				army_defence_factor = 0.05
+				stability_factor = -0.06
+			}
+		}
+
+		wosb_only_war_forced_labor = {
+			picture = wosb_split_corporation
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.10
+				conscription_factor = 0.05
+				stability_factor = -0.07
+			}
+		}
+
+		wosb_only_war_hardened_divisions = {
+			picture = wosb_bug_horde
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.15
+				army_attack_factor = 0.05
+				experience_gain_army_factor = 0.10
+				attrition = -0.10
+			}
+		}
+
+		wosb_only_war_not_one_step_back = {
+			picture = wosb_dirty_cpp_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.20
+				army_org_factor = 0.05
+				conscription_factor = 0.10
+				army_attack_factor = -0.05
+				army_speed_factor = -0.05
+			}
+		}
+
+		wosb_only_war_refugee_cordon = {
+			picture = wosb_dirty_cpp_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				attrition = -0.10
+				supply_consumption_factor = -0.05
+				army_org_factor = 0.05
+				stability_factor = -0.05
+			}
+		}
+
+		wosb_only_war_quarantine_camps = {
+			picture = wosb_fortress_grid
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.04
+				resistance_damage_to_garrison = -0.05
+				production_speed_buildings_factor = -0.06
+			}
+		}
+
+		wosb_only_war_refugee_labor = {
+			picture = wosb_bug_horde
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.08
+				conscription_factor = 0.05
+				stability_factor = -0.04
+			}
+		}
+
+		# Base law of the mode, granted to every country in the world:
+		# instant wargoals without political power cost or world tension.
+		wosb_only_war_global_law = {
+			picture = wosb_fortress_grid
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				justify_war_goal_time = -0.95
+				generate_wargoal_tension = -1.0
+				ai_focus_aggressive_factor = 1.0
+			}
+		}
+
+	}
+}

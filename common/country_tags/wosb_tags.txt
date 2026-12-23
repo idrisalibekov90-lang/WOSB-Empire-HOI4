@@ -1,0 +1,1 @@
+WSB = "countries/WOSB.txt"

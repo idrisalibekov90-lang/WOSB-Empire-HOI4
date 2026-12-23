@@ -1,0 +1,49 @@
+leader_traits = {
+
+    wosb_orange_architect = {
+        sprite = 13
+        random = no
+        research_speed_factor = 0.10
+        stability_factor = 0.05
+        production_speed_buildings_factor = 0.05
+        political_power_factor = 0.05
+    }
+
+    wosb_blue_saboteur = {
+        sprite = 13
+        random = no
+        war_support_factor = 0.05
+        stability_factor = -0.10
+        political_power_factor = 0.10
+        justify_war_goal_time = -0.25
+    }
+
+    wosb_emperor = {
+        sprite = 13
+        random = no
+        political_power_factor = 0.25
+        stability_factor = 0.15
+        research_speed_factor = 0.15
+        compliance_gain = 0.05
+    }
+
+    wosb_prophet_cpp = {
+        sprite = 13
+        random = no
+        industrial_capacity_factory = 0.25
+        army_attack_factor = 0.15
+        army_speed_factor = 0.15
+        attrition = -0.20
+    }
+
+    wosb_living_god_prophet = {
+        sprite = 13
+        random = no
+        political_power_factor = 0.15
+        stability_factor = -0.05
+        conscription_factor = 0.10
+        army_attack_factor = 0.10
+        resistance_damage_to_garrison = -0.15
+    }
+
+}

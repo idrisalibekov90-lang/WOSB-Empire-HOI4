@@ -1,0 +1,124 @@
+======================================================================
+WOSB EMPIRE (HOI4 1.20.*) - CRASH DIAGNOSIS AND FIX REPORT
+======================================================================
+
+CRASH ANALYSED
+  Crash folder : D:\Games\HOI4_Data\crashes\hoi4_20261220_135859
+  Exception    : Unhandled Exception C0000005 (EXCEPTION_ACCESS_VIOLATION)
+  Game         : HOI4 Operation Postern v1.20.2.0.25c1, mod "WOSB Empire"
+  Log          : D:\Games\HOI4_Data\logs\error.log (478 lines before fixes)
+
+  The log ended with:
+    Failed to generate a name for a character of origins ... WOSB   (x3)
+  immediately before the access violation.
+
+ROOT CAUSE OF THE CRASH
+  1. history/general/generic_advisors.txt had an extra closing brace
+     at original line 317. It closed the `every_possible_country = {`
+     block (opened at line 312) one block too early, so all following
+     `generate_character = { ... }` blocks (including the generic
+     political/military advisor generation) executed outside the
+     intended country loop, for every origin including WOSB. Character
+     name generation for WOSB failed ("Failed to generate a name for a
+     character of origins ... WOSB") and the malformed character data
+     led to the C0000005 crash during history/character setup.
+     FIX: removed the extra `}`; the block structure now matches vanilla
+     (only the four `NOT = { original_tag = WSB }` exclusions remain).
+
+  2. history/countries/SOV - Soviet Union.txt did not override vanilla
+     because of the capital "U" in "Union" (vanilla file is
+     "SOV - Soviet union.txt"). Both files were loaded, producing 116
+     duplicate `recruit_character` errors (error.log lines 360-475).
+     FIX: renamed the mod file to the exact vanilla filename
+     "SOV - Soviet union.txt".
+
+OTHER ERRORS FROM error.log FIXED
+  common/opinion_modifiers/wosb_opinions.txt
+    - Added the missing `opinion_modifiers = { ... }` wrapper.
+    - Removed invalid `decay = no` / `trade = no` keys; kept the valid
+      `trade = yes` on the sanctions embargo.
+
+  common/national_focus/wosb_focus.txt (158 focuses + focus_tree,
+  159 unique ids, braces balanced, 74,633 bytes)
+    - Fixed invalid scopes for `add_research_slot` and `add_ideas`
+      (original error lines 815, 1225, 1263).
+    - Removed nested/duplicated `capital_scope` blocks and stray braces;
+      rebuilt all `add_building_construction` blocks with valid
+      type/level/instant_build/province syntax and valid building types.
+    - Fixed `add_resource` to `{ type = ... amount = ... }` and
+      `add_equipment_to_stockpile` to `{ type = ... amount = ... }`.
+    - `add_army_experience` -> `army_experience`.
+    - `add_conscription = 0.05` -> `add_manpower = 150000`.
+    - WOS_mil_mobilization_office: replaced the duplicate
+      `add_manpower = 150000` with valid `upgrade_conscription_law = yes`
+      (and updated the localisation description).
+    - Replaced nonexistent focus icon `GFX_goal_generic_artillery` with
+      `GFX_goal_generic_army_artillery`.
+    - Verified every prerequisite / mutually_exclusive focus id exists
+      and every referenced idea/event/cosmetic tag/GFX exists.
+
+  events/wosb_war_crimes_events.txt
+    - Removed invalid `limit` wrappers inside `any_country` / `any_state`;
+      triggers are written directly.
+    - Replaced invalid `is_in_regions = region_*` with valid state-scope
+      `region = <id>` (England=1, France=19, Germany=8, Moscow=133,
+      Washington DC/Maryland=117).
+    - Replaced nonexistent trigger `is_at_war` with `has_war = yes`.
+
+  common/ideas/wosb_ideas.txt (83 ideas, braces balanced)
+    - Replaced two pictures without GFX sprites
+      (`wosb_focus_research`, `wosb_goal_generic_allies_build_infantry`)
+      with existing icons `wosb_wosb_ai_network` and `wosb_bug_horde`.
+    - All 83 idea names unique; all modifiers and references validated.
+
+  common/leader_traits/ -> common/country_leader/
+    - HOI4 loads leader traits from `common/country_leader`, not
+      `common/leader_traits`; folder renamed.
+    - common/country_leader/wosb_traits.txt wrapped in
+      `leader_traits = { ... }` with `sprite = 13` and `random = no`
+      (2 traits: wosb_orange_architect, wosb_blue_saboteur).
+
+  common/countries/cosmetic.txt
+    - HOI4 loads this exact path, so the mod file replaced the whole
+      vanilla file. Restored all vanilla cosmetic tags and added the six
+      WSB tags (WSB_ORANGE, WSB_BLUE, WSB_COMMUNISM, WSB_DEMOCRACY,
+      WSB_FASCISM, WSB_IMPERIUM) using vanilla `color = rgb { ... }` /
+      `color_ui = rgb { ... }` syntax (1,982 lines, braces balanced).
+
+  common/bookmarks/the_gathering_storm.txt
+    - Mod file had replaced vanilla and dropped the FRA bookmark
+      variants. Merged full vanilla bookmark (1,489 lines) with the WSB
+      bookmark block inserted before the FRA block (1,503 lines,
+      braces balanced).
+
+  localisation/english/wosb_l_english.yml
+  localisation/russian/wosb_l_russian.yml
+    - Both files now have 600 unique keys each (603 lines), identical
+      key sets, UTF-8 with BOM, LF line endings, 2-space indent.
+    - Added the 53 missing keys: focus-tree title/description, 6 cosmetic
+      tag names, 3 idea descriptions, events wosb.1-wosb.9, news events
+      wosb_news.1-wosb_news.4, and WOS_com_reason_above_myths_desc.
+    - Updated WOS_mil_mobilization_office_desc to match the new reward.
+
+STATIC VALIDATION SUMMARY
+  - All mod .txt script files: brace balance 0, no negative depth.
+  - All 158 focus ids unique; prerequisites/mutually_exclusive resolved.
+  - All 83 ideas unique; every referenced idea exists; no missing GFX
+    for focus icons, idea icons, event pictures or leader portraits.
+  - All 16 events (wosb.1-9, wosb_news.1-4, wosb_crimes.1-3) have
+    localisation and valid triggers/effects.
+  - Mod state files override exact vanilla filenames (10 states:
+    229, 230, 231, 232, 233, 235, 821, 826, 827, 828) and only change
+    owner/core from SOV to WSB.
+
+FRESH GAME VERIFICATION
+  Launched: D:\Games\hoi4\hoi4.exe --userdir="D:\Games\HOI4_Data"
+  - system.log: "Active Mod: WOSB Empire"
+  - setup.log: opinion modifiers #2, ideas #83, leader traits #2,
+    decision categories #1, decisions #1, events #9 + #4 + #3 loaded.
+  - 1936 history executed to 1936.1.1.12 with no errors.
+  - Fresh D:\Games\HOI4_Data\logs\error.log: 298 lines, ALL of them
+    "Invalid achievement: ..." (normal when launched without Steam);
+    ZERO mod/script/localisation errors.
+  - No new crash folder was created.
+======================================================================

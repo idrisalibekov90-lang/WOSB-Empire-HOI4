@@ -1,0 +1,195 @@
+# =========================================================
+# Scripted effects for the "In the 20th Century There Is
+# Nothing But War" mode.
+#
+# The escalation is split into timed waves (events .100, .101,
+# .102) so the engine never processes hundreds of war
+# declarations in a single tick. War declarations never use
+# nested every_country -> every_other_country loops.
+# =========================================================
+
+# Dissolve every existing faction and free every subject country.
+wosb_only_war_clear_factions_and_subjects = {
+	every_country = {
+		limit = { is_faction_leader = yes }
+		dismantle_faction = yes
+	}
+	every_country = {
+		every_subject_country = {
+			PREV = { end_puppet = PREV }
+		}
+	}
+}
+
+# Cancel all guarantees and non-aggression pacts.
+wosb_only_war_cancel_pacts = {
+	every_country = {
+		every_other_country = {
+			if = {
+				limit = { has_guaranteed = PREV }
+				diplomatic_relation = {
+					country = PREV
+					relation = guarantee
+					active = no
+				}
+			}
+			if = {
+				limit = { has_non_aggression_pact_with = PREV }
+				diplomatic_relation = {
+					country = PREV
+					relation = non_aggression_pact
+					active = no
+				}
+			}
+		}
+	}
+}
+
+# Forbid factions, puppets, volunteers, guarantees and any diplomatic deals.
+# Applied at activation and re-applied monthly to new countries.
+# set_rule persists until the end of the game.
+wosb_only_war_impose_rules = {
+	every_country = {
+		set_rule = {
+			desc = wosb_only_war_rule_desc
+			can_create_factions = no
+			can_join_factions = no
+			can_puppet = no
+			can_send_volunteers = no
+			can_guarantee_other_ideologies = no
+		}
+	}
+}
+
+# Grant the base mode law to every country that does not have it yet.
+wosb_only_war_grant_global_law = {
+	every_country = {
+		if = {
+			limit = { NOT = { has_idea = wosb_only_war_global_law } }
+			add_ideas = wosb_only_war_global_law
+		}
+	}
+}
+
+# Wave 1 (day 1): every major power declares war on one random
+# other major power it is not yet at war with.
+# One-level loop + random pick: a handful of declarations, no nested
+# every_country -> every_other_country, so no stack overflow / CTD.
+wosb_only_war_wave_majors = {
+	every_country = {
+		limit = { is_major = yes }
+		random_other_country = {
+			limit = {
+				exists = yes
+				is_major = yes
+				NOT = { has_war_with = PREV }
+			}
+			PREV = {
+				declare_war_on = {
+					target = PREV
+					type = annex_everything
+				}
+			}
+		}
+	}
+}
+
+# Wave 2 (after 15 days): industrial powers (over 15 factories, not majors)
+# declare war on all of their neighbors they are not yet at war with.
+wosb_only_war_wave_mids = {
+	every_country = {
+		limit = {
+			is_major = no
+			num_of_factories > 15
+		}
+		every_neighbor_country = {
+			limit = {
+				exists = yes
+				NOT = { has_war_with = PREV }
+			}
+			PREV = {
+				declare_war_on = {
+					target = PREV
+					type = annex_everything
+				}
+			}
+		}
+	}
+}
+
+# Wave 3 (after 30 days): all remaining small countries (15 factories or fewer,
+# not majors) declare war on all of their neighbors they are not yet at war with.
+# NOTE: Clausewitz has no less-or-equal operator;
+# NOT = { num_of_factories > 15 } means 15 factories or fewer.
+wosb_only_war_wave_minors = {
+	every_country = {
+		limit = {
+			is_major = no
+			NOT = { num_of_factories > 15 }
+		}
+		every_neighbor_country = {
+			limit = {
+				exists = yes
+				NOT = { has_war_with = PREV }
+			}
+			PREV = {
+				declare_war_on = {
+					target = PREV
+					type = annex_everything
+				}
+			}
+		}
+	}
+}
+
+# Weekly escalation after the waves: exactly ONE random country declares war
+# on ONE random other country it is not yet at war with.
+# No every_country loops here, so a weekly tick costs next to nothing.
+wosb_only_war_weekly_escalation = {
+	random_country = {
+		random_other_country = {
+			limit = {
+				exists = yes
+				NOT = { has_war_with = PREV }
+			}
+			PREV = {
+				declare_war_on = {
+					target = PREV
+					type = annex_everything
+				}
+			}
+		}
+	}
+}
+
+# Lightweight monthly upkeep:
+#  - grant the base mode law to countries that do not have it yet
+#  - re-apply the diplomacy/peace rules to countries that appeared after activation
+# Rules and pacts for all existing countries are handled once at activation.
+wosb_only_war_maintain = {
+	wosb_only_war_grant_global_law = yes
+	wosb_only_war_impose_rules = yes
+}
+
+# Full activation of the mode (called once from the starting event button,
+# always wrapped in hidden_effect so the UI does not evaluate effect tooltips).
+# Only instant, lightweight preparation happens here; all war declarations
+# are scheduled through hidden events on the coordinator country WSB:
+#   .100 - Wave 1 (majors)        - immediately
+#   .101 - Wave 2 (mid powers)    - in 15 days
+#   .102 - Wave 3 (minor powers)  - in 30 days
+wosb_only_war_activate = {
+	if = {
+		limit = { NOT = { has_global_flag = wosb_only_war_active } }
+		set_global_flag = wosb_only_war_active
+		wosb_only_war_clear_factions_and_subjects = yes
+		wosb_only_war_cancel_pacts = yes
+		wosb_only_war_impose_rules = yes
+		wosb_only_war_grant_global_law = yes
+		WSB = {
+			country_event = { id = wosb_only_war.100 }
+			country_event = { id = wosb_only_war.101 days = 15 }
+			country_event = { id = wosb_only_war.102 days = 30 }
+		}
+	}
+}

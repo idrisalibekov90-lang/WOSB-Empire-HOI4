@@ -1,0 +1,76 @@
+wosb_caucasus_category = {
+
+    # =========================================================
+    #  ВЕЛИКАЯ КАВКАЗСКАЯ ОБОРОНА
+    #  Миссия на 1095 дней запускается фокусом
+    #  WOS_great_caucasian_defense (activate_mission).
+    #  Вручную не активируется и не отменяется игроком.
+    # =========================================================
+    WOS_great_caucasian_defense_mission = {
+        name = WOS_great_caucasian_defense_mission
+        desc = WOS_great_caucasian_defense_mission_desc
+        icon = GFX_decision_generic_mountain_fortification
+
+        allowed = {
+            original_tag = WSB
+        }
+
+        visible = {
+            has_completed_focus = WOS_great_caucasian_defense
+        }
+
+        available = {
+            hidden_trigger = { always = no }
+        }
+
+        activation = {
+            always = no
+        }
+
+        days_mission_timeout = 1095
+        is_good = no
+        fire_only_once = yes
+
+        timeout_effect = {
+            if = {
+                limit = {
+                    controls_state = 232
+                    has_capitulated = no
+                }
+                country_event = { id = wosb.9 }
+            }
+        }
+    }
+}
+
+wosb_heresy_decisions = {
+
+    # =========================================================
+    #  ТОЧНО ЛИ ОН БОГ, А НЕ БАТАРЕЙКА?
+    #  Появляется через 5 лет (1825 дней) после завершения
+    #  фокуса WOS_declare_god_emperor (флаг wosb_god_declared_flag).
+    #  Запускает цепочку катастроф wosb_heresy.6 -> .7 -> .8 -> .9.
+    # =========================================================
+    wosb_is_he_a_battery_decision = {
+        icon = GFX_decision_generic_electricity
+
+        allowed = {
+            original_tag = WSB
+        }
+
+        visible = {
+            has_country_flag = { flag = wosb_god_declared_flag days > 1825 }
+        }
+
+        available = {
+            has_country_flag = { flag = wosb_god_declared_flag days > 1825 }
+        }
+
+        cost = 50
+        fire_only_once = yes
+
+        complete_effect = {
+            country_event = { id = wosb_heresy.6 }
+        }
+    }
+}

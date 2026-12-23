@@ -1,0 +1,11 @@
+*.py
+*.pyc
+__pycache__/
+*.bak
+*.log
+*.tmp
+*.cmd
+crashes/
+.git/
+source_art/
+*.zip

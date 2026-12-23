@@ -1,0 +1,58 @@
+capital = 232 # Dagestan / Makhachkala
+oob = "WOS_1936"
+
+set_research_slots = 3
+
+set_technology = {
+    infantry_weapons = 1
+    infantry_weapons1 = 1
+    tech_recon = 1
+    tech_support = 1
+    tech_engineers = 1
+    tech_military_police = 1
+    tech_mountaineers = 1
+    motorised_infantry = 1
+    gw_artillery = 1
+}
+
+set_politics = {
+    ruling_party = neutrality
+    last_election = "1935.1.1.1"
+    election_frequency = 48
+    elections_allowed = no
+}
+
+set_party_name = {
+    ideology = communism
+    long_name = WSB_communism_party_long
+    name = WSB_communism_party
+}
+set_party_name = {
+    ideology = democratic
+    long_name = WSB_democratic_party_long
+    name = WSB_democratic_party
+}
+set_party_name = {
+    ideology = fascism
+    long_name = WSB_fascism_party_long
+    name = WSB_fascism_party
+}
+set_party_name = {
+    ideology = neutrality
+    long_name = WSB_neutrality_party_long
+    name = WSB_neutrality_party
+}
+
+recruit_character = WSB_mr_wosb
+recruit_character = WSB_mr_bsow
+recruit_character = WSB_mr_bsow_heretic
+recruit_character = WSB_advisor_war_industrialist
+recruit_character = WSB_advisor_monetization_director
+recruit_character = WSB_advisor_storage_admin
+recruit_character = WSB_advisor_cpp_memleak_master
+recruit_character = WSB_advisor_python_evangelist
+recruit_character = WSB_advisor_llm_architect
+
+add_ideas = wosb_split_corporation
+
+set_cosmetic_tag = WSB_ORANGE

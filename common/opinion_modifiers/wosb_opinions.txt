@@ -1,0 +1,12 @@
+opinion_modifiers = {
+	wosb_war_crimes_outrage = {
+		value = -100
+		months = 36
+	}
+
+	wosb_sanctions_embargo = {
+		value = -75
+		months = 24
+		trade = yes
+	}
+}
