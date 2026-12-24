@@ -162,8 +162,8 @@
   WOS_border_clashes_desc: "Shots ring out more and more often on the Caucasian border: WOSB patrols and Soviet border guards stage provocations. The national spirit 'Border Skirmishes and Incidents' gives +15% political power growth, and a series of incidents will undermine Moscow's position."
   WOS_secret_kremlin_talks: "Secret Talks in the Kremlin"
   WOS_secret_kremlin_talks_desc: "A secret WOSB INC delegation is sent to the Kremlin. With an 80% chance Moscow will agree to free the Caucasus without a big war; if it refuses, WOSB will have to find another path to freedom."
-  WOS_why_oppose_big_brother: "Why Go Against Big Brother?"
-  WOS_why_oppose_big_brother_desc: "Why risk a war with the USSR when you can live under its protection? WOSB INC chooses the path of cooperation with Big Brother: +50 political power and +5% stability."
+  WOS_why_oppose_big_brother: "Why Go Against Big Brother-"
+  WOS_why_oppose_big_brother_desc: "Why risk a war with the USSR when you can live under its protection- WOSB INC chooses the path of cooperation with Big Brother: +50 political power and +5% stability."
   WOS_union_economy_integration: "Integration into the Union Economy"
   WOS_union_economy_integration_desc: "WOSB INC embeds itself into the planned economy of the USSR: 3 military factories appear in the capital, and production gets a bonus. However, the integration turns into a weekly drop of stability and ruling party support."
   WOS_growing_discontent: "Popular Discontent Grows"
@@ -718,7 +718,7 @@
  WOS_emperor_wounded: "Emperor Mister WOSB Is Wounded!"
  WOS_emperor_wounded_desc: "Mister WOSB was gravely wounded in battle against the blue heretics, but the enemy has been broken and scattered. The Holy Inquisition and the Synod of Pure Code will not let the Emperor die: his body shall be carried to the Python Throne - an ancient seat built from sacred PEP 8 tomes, relics of import this and the golden serpents of Saint Python. From now on Mister WOSB is Eternal on the Python Throne, and even death dares not interrupt his loop."
  WOS_declare_god_emperor: "Declare Mister WOSB God in the Flesh"
- WOS_declare_god_emperor_desc: "The hour has come. The Holy Church of Pure Code is ready to proclaim Mister WOSB God in the Flesh - the living incarnation of Python and the Omnissiah of the new age. The Inquisition is already sending heralds to every court in the world with a single question: will they bow before the Great God, or be declared heretics? Long live the God-Prophet, long live the WOSB Imperium!"
+ WOS_declare_god_emperor_desc: "The hour has come. The Holy Church of Pure Code is ready to proclaim Mister WOSB God in the Flesh - the living incarnation of Python and the Omnissiah of the new age. The Inquisition is already sending heralds to every court in the world with a single question: will they bow before the Great God, or be declared heretics- Long live the God-Prophet, long live the WOSB Imperium!"
 
  # --- Events ---
  wosb_heresy.1.t: "The Blue Heresy Strikes"
@@ -733,7 +733,7 @@
  wosb_heresy.4.t: "Long Live the God-Prophet!"
  wosb_heresy.4.d: "In the capital of the WOSB Empire, beneath a golden halo and the thunder of ceremonial salutes, Mister WOSB is officially proclaimed God in the Flesh and God-Prophet of Pure Code. Thousands of faithful fall to their knees, soldiers swear their oath upon import this, and the banner of the Imperium rises over Makhachkala. From now on, anyone who doubts the divinity of Mister WOSB shall be deemed a heretic and an enemy of humanity. Heralds are already riding to the courts of foreign lords, bearing the will of the Great God."
  wosb_heresy.4.a: "Long live God-Prophet Mister WOSB!"
- wosb_heresy.5.t: "Do You Recognize the Great God?"
+ wosb_heresy.5.t: "Do You Recognize the Great God-"
  wosb_heresy.5.d: "An envoy of the Holy Church of Pure Code, clad in the crimson robes of the Inquisition, has arrived at your court. He carries two scrolls, and the future of your country depends on which one it signs. The first is an oath of loyalty to the Great God: bow, acknowledge his divinity and receive the mercy of the Imperium. The second is a refusal that will forever brand your country a nest of proud heretics. The envoy smiles and waits for your answer. Upon it depends whether Python's grace will kiss you - or the fire of Exterminatus."
  wosb_heresy.5.a: "We bow before the Great God!"
  wosb_heresy.5.b: "Never! We will not recognize a false idol!"
@@ -752,11 +752,11 @@
  WSB_heresy_party: "Blue Heretics"
  WSB_heresy_party_long: "Blue Heretics"
 
- # --- Decision: Is He Really a God, or Just a Battery? ---
+ # --- Decision: Is He Really a God, or Just a Battery- ---
  wosb_heresy_decisions: "BSOW Heresy: Doubts of Divinity"
- wosb_heresy_decisions_desc: "When faith in the God-Prophet begins to crack and the Python Throne hums ever louder, the Church of Pure Code has only one question left: does Mister WOSB truly rule the Empire - or have we all long since become servants of a living battery?"
- wosb_is_he_a_battery_decision: "Is He Really a God, or Just a Battery?"
- wosb_is_he_a_battery_decision_desc: "Five years have passed since Mister WOSB was proclaimed God in the Flesh. But the Python Throne, once the sacred seat of the Imperium, now hums, overheats and demands ever more energy. The tech-priests whisper that coolant consumption has exceeded every conceivable dogma, and the priests of Pure Code increasingly wonder: does the Emperor rule the Empire - or is he simply being used as a living battery for an ancient server? It is time to investigate. Careful: heretical thoughts have a habit of turning out to be true."
+ wosb_heresy_decisions_desc: "When faith in the God-Prophet begins to crack and the Python Throne hums ever louder, the Church of Pure Code has only one question left: does Mister WOSB truly rule the Empire - or have we all long since become servants of a living battery-"
+ wosb_is_he_a_battery_decision: "Is He Really a God, or Just a Battery-"
+ wosb_is_he_a_battery_decision_desc: "Five years have passed since Mister WOSB was proclaimed God in the Flesh. But the Python Throne, once the sacred seat of the Imperium, now hums, overheats and demands ever more energy. The tech-priests whisper that coolant consumption has exceeded every conceivable dogma, and the priests of Pure Code increasingly wonder: does the Emperor rule the Empire - or is he simply being used as a living battery for an ancient server- It is time to investigate. Careful: heretical thoughts have a habit of turning out to be true."
 
  # --- Events: chain of disasters and Salvation ---
  wosb_heresy.6.t: "Core Failure in the Python Throne"
@@ -782,9 +782,27 @@
 
  # --- Alternate eerie outcome: It Rose ---
  wosb_heresy.10.t: "It Rose"
- wosb_heresy.10.d: "Two and a half years after the explosion, a shadow rises once more over the ruins of the Throne Room. But it is not Mister WOSB. From beneath the wreckage of the Python Throne crawls not a man, but the distorted blind faith of millions of fanatics given flesh. A black pulsing mass with a single huge all-seeing eye in its centre settles upon the orange frame of the throne; the sign above it is struck through in red, and even the name MISTER WOSB means nothing now. The wet eye blinks, peering into the frozen faces of the priests, and the silence of the ruins is torn by a voice that speaks directly into the minds of every soul in the Empire: Why are you so surprised? Where are your prayers? Did you think I would come as a perfect man? Did you think I would bless you with my golden light? No - you yourselves made me this way with your prayers..."
+ wosb_heresy.10.d: "Two and a half years after the explosion, a shadow rises once more over the ruins of the Throne Room. But it is not Mister WOSB. From beneath the wreckage of the Python Throne crawls not a man, but the distorted blind faith of millions of fanatics given flesh. A black pulsing mass with a single huge all-seeing eye in its centre settles upon the orange frame of the throne; the sign above it is struck through in red, and even the name MISTER WOSB means nothing now. The wet eye blinks, peering into the frozen faces of the priests, and the silence of the ruins is torn by a voice that speaks directly into the minds of every soul in the Empire: Why are you so surprised- Where are your prayers- Did you think I would come as a perfect man- Did you think I would bless you with my golden light- No - you yourselves made me this way with your prayers..."
  wosb_heresy.10.a: "We prayed... and IT answered."
  wosb_eldritch_god: "God Born of Prayers"
  wosb_eldritch_god_desc: "+25% war support, +15% division attack and +30% political power gain. But stability drains every week, and relations with every country in the world steadily deteriorate. From the ruins of the Python Throne rose IT - the blind faith of millions of fanatics given flesh. IT grants no grace and forgives no doubt: IT simply waits for new prayers."
  WSB_mr_wosb_eldritch_name: "IT"
  WSB_mr_wosb_eldritch_desc: "Not Mister WOSB and not the God-Prophet. IT is the blind faith of millions of fanatics given flesh in the ruins of the Python Throne. A black pulsing mass with a single all-seeing eye gazes upon the world from an orange frame where even the name MISTER WOSB has been struck through in red. IT grants no grace and forgives no doubt. IT simply waits for you to start praying again."
+ # --- Alternate outcome: Why Do We Need a Battery- ---
+ wosb_heresy.6.b: "Enough! Why do we need a battery- Tear him from the Throne!"
+ wosb_heresy.11.t: "Why Do We Need a Battery-"
+ wosb_heresy.11.d: "The diagnostic candles gave no answers, but they did give a pretext. The tech-priests who only yesterday swore loyalty to the Python Throne finally spoke aloud what had long been whispered through the server halls: their God-Prophet was no sovereign, but an overheated battery feeding an ancient throne with someone else's will. The fanatics of the Holy Inquisition did not wait for new logs. They stormed the Throne Room, tore Mister WOSB from the humming circuits and dragged him through the capital beneath sirens and prayers. In the Empire's main square they raised a giant black cross of tempered metal. To it they nailed the cooling orange shell with spikes and cables - as a symbol of a fallen idol and a warning to every false machine-god. From this day on, the Synod rules not in the name of a living God, but in the name of a dead relic, and its silence is more convincing than any sermon."
+ wosb_heresy.11.a: "Let the false battery be crucified!"
+ wosb_crucified_battery: "Cult of the Crucified Battery"
+ wosb_crucified_battery_desc: "+15% war support, +10% defence on core territory, -15% research speed, -10% stability. The Empire no longer waits for mercy from an overheated God-Prophet. On a black cross in the capital hangs a crucified battery - a dead relic in whose name the Inquisition rules through iron, fear and fanatical faith."
+ WSB_mr_wosb_crucified_name: "Crucified Prophet"
+ WSB_mr_wosb_crucified_desc: "What remains of Mister WOSB no longer rules and no longer speaks. The cooling orange shell nailed to a black cross has become a holy relic of the Empire. From now on the Inquisition and the Synod rule in the name of a dead idol, turning its silence into dogma and its crucifixion into a banner of dark faith."
+ # --- Why- The Fallen Angel ---
+ # --- Why? The Fallen Angel ---
+ wosb_heresy.12.t: "Why?"
+ wosb_heresy.12.d: "Six hundred days have passed. The square is empty of crowds and prayers; only the black cross and the motionless orange shell remain. Then enormous white wings unfold from beneath the metal. The Fallen Angel raises his head and looks not at the Synod or the Inquisition, but straight through the screen - at you, the one who clicked the focus and decision buttons. His voice is quiet, yet every word feels meant for the player alone: ?Why?.. I only wanted to write clean code and build a world for you. First you locked me to the Throne, then called me a battery and nailed me to a black cross... You - sitting on the other side of the screen, pressing these buttons - answer me: why did you do this??"
+ wosb_heresy.12.a: "Say nothing and stare at the monitor..."
+ wosb_fallen_angel_idea: "Shadow of the Fallen Angel"
+ wosb_fallen_angel_idea_desc: "+20% defence on core territory and +15% research speed, but -15% war support and -10% political power gain. The Empire hears a question it cannot answer. Guilt becomes a shield; hope, the final line of clean code."
+ WSB_mr_wosb_fallen_angel_name: "Fallen Angel"
+ WSB_mr_wosb_fallen_angel_desc: "The Betrayed Creator, crucified for wanting to build a world for others. Now he looks through the screen at the one who decided his fate and waits for an answer that may never come."

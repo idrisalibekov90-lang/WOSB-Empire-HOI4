@@ -1246,5 +1246,33 @@ ideas = {
             }
         }
 
+        # --- мрачный финал: Культ Распятой Батарейки ---
+        wosb_crucified_battery = {
+            allowed = {
+                tag = WSB
+            }
+            picture = generic_secret_police
+            modifier = {
+                war_support_factor = 0.15
+                army_core_defence_factor = 0.10
+                research_speed_factor = -0.15
+                stability_factor = -0.10
+            }
+        }
+
+        # --- трагический исход: Тень Павшего Ангела ---
+        wosb_fallen_angel_idea = {
+            allowed = {
+                tag = WSB
+            }
+            picture = SOV_a_church_of_the_catacombs
+            modifier = {
+                army_core_defence_factor = 0.20
+                research_speed_factor = 0.15
+                war_support_factor = -0.15
+                political_power_factor = -0.10
+            }
+        }
+
     }
 }

@@ -50,4 +50,24 @@ spriteTypes = {
 		texturefile = "gfx/leaders/WSB/portrait_wosb_eldritch_small.dds"
 	}
 
+	spriteType = {
+		name = "GFX_portrait_wosb_crucified"
+		texturefile = "gfx/leaders/WSB/portrait_wosb_crucified.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_wosb_crucified_small"
+		texturefile = "gfx/leaders/WSB/portrait_wosb_crucified_small.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_wosb_fallen_angel"
+		texturefile = "gfx/leaders/WSB/portrait_wosb_fallen_angel.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_wosb_fallen_angel_small"
+		texturefile = "gfx/leaders/WSB/portrait_wosb_fallen_angel_small.dds"
+	}
+
 }

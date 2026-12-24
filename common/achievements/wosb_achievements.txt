@@ -11,7 +11,6 @@ unique_id = wosb_empire_achievements
 
 # Humanist: chosen / completed the humanism (good, "clean language") path.
 wosb_ach_humanist = {
-	id = 100001
 
 	possible = {
 		tag = WSB
@@ -24,7 +23,6 @@ wosb_ach_humanist = {
 
 # Inquisitor: chosen / completed the inquisition ("dirty C++") path.
 wosb_ach_inquisitor = {
-	id = 100002
 
 	possible = {
 		tag = WSB
@@ -37,7 +35,6 @@ wosb_ach_inquisitor = {
 
 # The Crusade is Ours!: no other independent country is left in the world.
 wosb_ach_crusade_won = {
-	id = 100003
 
 	possible = {
 		tag = WSB

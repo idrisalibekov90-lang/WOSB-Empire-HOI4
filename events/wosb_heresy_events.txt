@@ -196,6 +196,12 @@ country_event = {
         }
         country_event = { id = wosb_heresy.7 days = 35 }
     }
+
+    # Альтернатива: фанатики отвергают «батарейку» и распинают её.
+    option = {
+        name = wosb_heresy.6.b
+        country_event = { id = wosb_heresy.11 }
+    }
 }
 
 # ---------------------------------------------------------
@@ -322,6 +328,87 @@ country_event = {
             set_country_leader_portrait = { portrait = "GFX_portrait_wosb_eldritch" }
             set_country_leader_name = { name = WSB_mr_wosb_eldritch_name }
             set_country_leader_description = { desc = "WSB_mr_wosb_eldritch_desc" }
+        }
+    }
+}
+
+# ---------------------------------------------------------
+# 11. Зачем нам батарейка? (альтернативный исход: распятие)
+# ---------------------------------------------------------
+country_event = {
+    id = wosb_heresy.11
+    title = wosb_heresy.11.t
+    desc = wosb_heresy.11.d
+    picture = GFX_news_event_generic_research_lab
+    is_triggered_only = yes
+
+    option = {
+        name = wosb_heresy.11.a
+        if = {
+            limit = { has_idea = wosb_eternal_python_throne }
+            remove_ideas = wosb_eternal_python_throne
+        }
+        if = {
+            limit = { has_idea = wosb_python_core_leak }
+            remove_ideas = wosb_python_core_leak
+        }
+        if = {
+            limit = { has_idea = wosb_throne_room_ruined }
+            remove_ideas = wosb_throne_room_ruined
+        }
+        add_ideas = wosb_crucified_battery
+        if = {
+            limit = {
+                has_country_leader = { character = WSB_mr_wosb }
+            }
+            WSB_mr_wosb = {
+                set_portraits = {
+                    civilian = {
+                        large = GFX_portrait_wosb_crucified
+                        small = GFX_portrait_wosb_crucified_small
+                    }
+                }
+            }
+            set_country_leader_portrait = { portrait = "GFX_portrait_wosb_crucified" }
+            set_country_leader_name = { name = WSB_mr_wosb_crucified_name }
+            set_country_leader_description = { desc = "WSB_mr_wosb_crucified_desc" }
+        }
+        country_event = { id = wosb_heresy.12 days = 600 }
+    }
+}
+
+# ---------------------------------------------------------
+# 12. За что? (Павший ангел обращается к игроку)
+# ---------------------------------------------------------
+country_event = {
+    id = wosb_heresy.12
+    title = wosb_heresy.12.t
+    desc = wosb_heresy.12.d
+    picture = GFX_portrait_wosb_fallen_angel
+    is_triggered_only = yes
+
+    option = {
+        name = wosb_heresy.12.a
+        if = {
+            limit = { has_idea = wosb_crucified_battery }
+            remove_ideas = wosb_crucified_battery
+        }
+        add_ideas = wosb_fallen_angel_idea
+        if = {
+            limit = {
+                has_country_leader = { character = WSB_mr_wosb }
+            }
+            WSB_mr_wosb = {
+                set_portraits = {
+                    civilian = {
+                        large = GFX_portrait_wosb_fallen_angel
+                        small = GFX_portrait_wosb_fallen_angel_small
+                    }
+                }
+            }
+            set_country_leader_portrait = { portrait = "GFX_portrait_wosb_fallen_angel" }
+            set_country_leader_name = { name = WSB_mr_wosb_fallen_angel_name }
+            set_country_leader_description = { desc = "WSB_mr_wosb_fallen_angel_desc" }
         }
     }
 }

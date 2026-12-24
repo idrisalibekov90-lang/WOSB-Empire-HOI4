@@ -1,4 +1,4 @@
-WOSB Empire — мод для Hearts of Iron IV (1.20.*)
+﻿WOSB Empire — мод для Hearts of Iron IV (1.20.*)
 
 СОДЕРЖИМОЕ / CONTENTS
   - common/national_focus/wosb_focus.txt — дерево фокусов Империи WOSB (24 новых фокуса
@@ -83,4 +83,4 @@ WOSB Empire — мод для Hearts of Iron IV (1.20.*)
     GFX_news_event_generic_ruins) — серых заглушек нет
   - Скобки всех файлов сбалансированы; локализация: одиночный UTF-8 BOM, отступ 2 пробела
 
-v1.0.0 — Release build with English & Russian localization
+v1.1.0 - Fallen Angel story event, portrait and bilingual localization
